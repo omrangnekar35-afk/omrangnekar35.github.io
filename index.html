@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Om Rangnekar | Pharmaceutical Sciences Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0f2444;
+      --blue: #1a5276;
+      --accent: #2e86c1;
+      --light-blue: #d6eaf8;
+      --text: #1c2833;
+      --muted: #5d6d7e;
+      --bg: #f7f9fc;
+      --white: #ffffff;
+      --border: #dce6f0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(15, 36, 68, 0.97);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 5%;
+      height: 62px;
+    }
+    .nav-logo {
+      color: var(--white);
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #154360 100%);
+      display: flex;
+      align-items: center;
+      padding: 80px 5% 60px;
+    }
+    .hero-inner {
+      max-width: 750px;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.12);
+      color: #aed6f1;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: #aed6f1; }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 580px;
+      margin-bottom: 36px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--navy);
+    }
+    .btn-primary:hover { background: #d6eaf8; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,0.45);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .hero-stats {
+      margin-top: 56px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .stat { }
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    section { padding: 80px 5%; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 48px;
+    }
+    .divider {
+      width: 48px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+      margin: 12px 0 40px;
+    }
+
+    /* ABOUT */
+    #about { background: var(--white); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      margin-bottom: 16px;
+    }
+    .contact-list { list-style: none; margin-top: 24px; }
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .contact-list .icon {
+      width: 32px;
+      height: 32px;
+      background: var(--light-blue);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+    .contact-list a { color: var(--accent); text-decoration: none; }
+    .contact-list a:hover { text-decoration: underline; }
+
+    /* EDUCATION */
+    #education { background: var(--bg); }
+    .edu-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+    .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .edu-school {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .edu-courses {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .edu-meta { text-align: right; flex-shrink: 0; }
+    .edu-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .badge-gold {
+      background: #fef9e7;
+      color: #b7950b;
+    }
+
+    /* SKILLS */
+    #skills { background: var(--white); }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .skill-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .skill-card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: var(--white);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    /* RESEARCH */
+    #research { background: var(--bg); }
+    .research-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+    .research-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .research-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .research-sub {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .research-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .research-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .research-card ul li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 5px 0 5px 18px;
+      position: relative;
+    }
+    .research-card ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* EXPERIENCE */
+    #experience { background: var(--white); }
+    .exp-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 32px;
+      margin-bottom: 20px;
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .exp-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .exp-company {
+      font-size: 0.88rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .exp-date {
+      font-size: 0.82rem;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .exp-card ul {
+      list-style: none;
+      padding: 0;
+    }
+    .exp-card ul li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 5px 0 5px 18px;
+      position: relative;
+    }
+    .exp-card ul li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.8rem;
+    }
+
+    /* CONTACT */
+    #contact {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      text-align: center;
+    }
+    #contact .section-label { color: #aed6f1; }
+    #contact .section-title { color: var(--white); margin-bottom: 16px; }
+    #contact p { color: rgba(255,255,255,0.7); margin-bottom: 36px; font-size: 1rem; }
+    .contact-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 20px;
+      font-size: 0.8rem;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .edu-card { flex-direction: column; }
+      .edu-meta { text-align: left; }
+      .nav-links { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Om Rangnekar</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-tag">Pharmaceutical Sciences Researcher</div>
+    <h1>Om <span>Rangnekar</span></h1>
+    <p>Graduate researcher specializing in drug delivery systems, PK/PD modeling, and antibody-drug conjugates — bridging experimental cell biology with predictive computational pharmacology.</p>
+    <div class="hero-cta">
+      <a href="#research" class="btn btn-primary">View Research</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Research</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">2</div>
+        <div class="stat-label">Research Projects</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">3.3</div>
+        <div class="stat-label">GPA (M.S.)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">About Me</div>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am a Pharmaceutical Sciences Master's student at SUNY Buffalo, focused on oncology and targeted therapeutics. My graduate research investigates ICAM-1-targeted antibody-drug conjugate (ADC) internalization in cancer cell lines, combining wet-lab assay work with computational PK/PD modeling.</p>
+        <p>I am passionate about translating experimental data into quantitative frameworks that predict therapeutic outcomes — and I am actively seeking research or industry opportunities in cell biology, assay development, and drug delivery.</p>
+        <p>My background spans cell culture, quantitative uptake assays, ELISA-based cytokine measurement, analytical techniques, and PK/PD modeling tools including Phoenix WinNonlin and Berkeley Madonna.</p>
+      </div>
+      <div>
+        <ul class="contact-list">
+          <li>
+            <span class="icon">📍</span>
+            Buffalo, New York
+          </li>
+          <li>
+            <span class="icon">✉️</span>
+            <a href="mailto:omrangnekar35@gmail.com">omrangnekar35@gmail.com</a>
+          </li>
+          <li>
+            <span class="icon">📞</span>
+            (716) 400-4994
+          </li>
+          <li>
+            <span class="icon">🔗</span>
+            <a href="https://linkedin.com/in/om-pharma" target="_blank">linkedin.com/in/om-pharma</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-label">Education</div>
+    <div class="divider"></div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Master of Science in Pharmaceutical Sciences</div>
+        <div class="edu-school">State University of New York at Buffalo</div>
+        <div class="edu-courses">Biometry · Pharmaceutical Principles · Drug Development · Pharmacokinetics &amp; Pharmacodynamics</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-date">Expected May 2026</div>
+        <div class="badge">GPA 3.3</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Pharmacy</div>
+        <div class="edu-school">University of Mumbai</div>
+        <div class="edu-courses">Organic Chemistry · Medicinal Chemistry · Pharmacology · Biotechnology · Biochemistry</div>
+      </div>
+      <div class="edu-meta">
+        <div class="edu-date">June 2024</div>
+        <div class="badge badge-gold">GPA 3.5</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Technical Skills</div>
+    <div class="divider"></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Laboratory</div>
+        <div class="skill-tags">
+          <span class="tag">Cell Culture</span>
+          <span class="tag">Mammalian Cell Lines</span>
+          <span class="tag">Cancer Cell Lines</span>
+          <span class="tag">ELISA</span>
+          <span class="tag">ADC Characterization</span>
+          <span class="tag">Analytical Techniques</span>
+          <span class="tag">Aseptic Technique</span>
+          <span class="tag">Animal Studies</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Computational</div>
+        <div class="skill-tags">
+          <span class="tag">Symbiology</span>
+          <span class="tag">Phoenix WinNonlin</span>
+          <span class="tag">Berkeley Madonna</span>
+          <span class="tag">PK/PD Modeling</span>
+          <span class="tag">Indirect Response Modeling</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Programming &amp; Tools</div>
+        <div class="skill-tags">
+          <span class="tag">R / R-Studio</span>
+          <span class="tag">Statistical Analysis</span>
+          <span class="tag">Biometric Modeling</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft Word</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="section-inner">
+    <div class="section-label">Research &amp; Projects</div>
+    <div class="divider"></div>
+
+    <div class="research-card">
+      <div class="research-header">
+        <div class="research-title">ICAM-1 Receptor Dynamics &amp; ADC Internalization</div>
+        <div class="research-date">2024 – Present · Buffalo, NY</div>
+      </div>
+      <div class="research-sub">Graduate Researcher, Dr. Zhenjia Wang's Lab — State University of New York at Buffalo</div>
+      <ul>
+        <li>Investigated enhanced cellular uptake of an ICAM-1-targeted ADC in Lewis Lung Carcinoma (3LL), N87, and HUVEC cell lines following pretreatment with radiation and TNF-alpha, characterizing internalization efficiency across cancer cell types.</li>
+        <li>Cultured and maintained mammalian and cancer cell lines under sterile conditions; executed quantitative uptake assays and ELISA to measure cytokine production and generate reproducible experimental datasets.</li>
+        <li>Developing an indirect response PK/PD model to translate experimental ADC uptake data into a predictive computational framework, linking receptor dynamics to therapeutic outcomes.</li>
+      </ul>
+    </div>
+
+    <div class="research-card">
+      <div class="research-header">
+        <div class="research-title">Herbal Antifungal Topical Formulation</div>
+        <div class="research-date">2022 – 2024 · Mumbai, India</div>
+      </div>
+      <div class="research-sub">Undergraduate Researcher, Mrs. Manjiri Shinde's Lab — University of Mumbai</div>
+      <ul>
+        <li>Developed a novel antifungal topical gel using Giloy and Ashwagandha stem extracts obtained via Soxhlet extraction, targeting safe, plant-based alternatives to synthetic antifungals.</li>
+        <li>Characterized extract bioactivity and formulated a stable hydrogel for external skin application, evaluating antifungal efficacy against common fungal pathogens.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-label">Experience &amp; Leadership</div>
+    <div class="divider"></div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Production Intern</div>
+          <div class="exp-company">Kamala Group of Companies · Mumbai, India</div>
+        </div>
+        <div class="exp-date">May – June 2023</div>
+      </div>
+      <ul>
+        <li>Supported pharmaceutical manufacturing operations in the formulation department, contributing to product development and quality control workflows in a GMP-compliant environment.</li>
+        <li>Developed practical understanding of production processes, documentation standards, and cross-functional coordination in a regulated pharmaceutical industry setting.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-header">
+        <div>
+          <div class="exp-title">Student Event Coordinator</div>
+          <div class="exp-company">University of Mumbai</div>
+        </div>
+        <div class="exp-date">2021 – 2024</div>
+      </div>
+      <ul>
+        <li>Led cross-functional teams of peers in planning and executing university-wide academic and cultural events, managing logistics, scheduling, and stakeholder communication.</li>
+        <li>Strengthened project management and leadership skills through end-to-end ownership of event operations, consistently achieving objectives on time.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Let's Connect</h2>
+    <p>Open to research roles, industry positions, and collaborations in pharmaceutical sciences, cell biology, and drug delivery.</p>
+    <div class="contact-buttons">
+      <a href="mailto:omrangnekar35@gmail.com" class="btn btn-primary">✉️ Email Me</a>
+      <a href="https://linkedin.com/in/om-pharma" target="_blank" class="btn btn-outline">🔗 LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Om Rangnekar · Built with ❤️ · Buffalo, NY</p>
+</footer>
+
+</body>
+</html>
